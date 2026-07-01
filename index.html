@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Regularity Questionnaire · BrainHealth</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Museo Sans', 'Arial', 'Helvetica', sans-serif;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Main card – white background, soft shadow */
+    .survey-wrapper {
+      max-width: 820px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* ----- HEADER – white background, logo + title ----- */
+    .header-white {
+      background: #ffffff;
+      padding: 24px 28px 16px 28px;
+      border-bottom: 1px solid #eaeef3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      line-height: 1.15;
+    }
+
+    .logo-top {
+      font-size: 9px;
+      font-weight: 400;
+      color: #3a6b7c;
+      letter-spacing: 0.12em;
+    }
+
+    .logo-main {
+      font-size: 16px;
+      font-weight: 600;
+      color: #13141E;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-main span {
+      color: #00BFF3;
+    }
+
+    .logo-sub {
+      font-size: 8px;
+      color: #5a7483;
+    }
+
+    .header-badge {
+      background: #eaf3f8;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #04637a;
+    }
+
+    /* ----- progress bar (subtle) ----- */
+    .progress-section {
+      padding: 8px 28px 0 28px;
+    }
+    .progress-bar-bg {
+      height: 4px;
+      background: #e3eaf0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 4px;
+      background: #00BFF3;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #4e6f80;
+      margin-top: 4px;
+    }
+
+    /* ----- instruction / intro (optional) ----- */
+    .intro-box {
+      padding: 18px 28px 6px 28px;
+      font-size: 0.9rem;
+      color: #1f3645;
+      border-bottom: 1px solid #eef3f7;
+    }
+    .intro-box strong {
+      color: #04637a;
+    }
+
+    /* ----- question cards ----- */
+    .questions-area {
+      padding: 16px 28px 28px 28px;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 1px solid #e2eaf0;
+      border-radius: 24px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      transition: 0.1s ease;
+    }
+
+    .q-number {
+      font-size: 11px;
+      font-weight: 600;
+      color: #04637a;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #13141E;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    /* 5-point scale (radio buttons styled as pills) */
+    .scale-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      justify-content: space-between;
+    }
+
+    .scale-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f9fc;
+      padding: 6px 14px 6px 12px;
+      border-radius: 40px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.1s;
+      font-size: 0.8rem;
+      color: #1f3a4b;
+      flex: 1 0 auto;
+      min-width: 60px;
+      justify-content: center;
+    }
+
+    .scale-option:hover {
+      background: #e7f2f9;
+      border-color: #b6d5e6;
+    }
+
+    .scale-option.selected {
+      background: #ddf1fa;
+      border-color: #00BFF3;
+      font-weight: 500;
+      color: #04637a;
+    }
+
+    .scale-option input[type="radio"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #b8cedc;
+      border-radius: 30px;
+      margin: 0;
+      flex-shrink: 0;
+      transition: 0.1s;
+      position: relative;
+    }
+
+    .scale-option input[type="radio"]:checked {
+      border-color: #00BFF3;
+      background: #00BFF3;
+      box-shadow: inset 0 0 0 4px white;
+    }
+
+    .scale-option input[type="radio"]:checked + .opt-label {
+      font-weight: 500;
+    }
+
+    .opt-label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* navigation */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 28px 28px 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #00BFF3;
+      color: #13141E;
+    }
+
+    .btn:disabled {
+      background: #c7dbe7;
+      color: #5b7383;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #00BFF3;
+      color: #13141E;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #34cdf5;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #04637a;
+      border: 1px solid #04637a;
+    }
+    .btn-secondary:hover {
+      background: #e6f5fd;
+    }
+
+    .counter {
+      font-size: 0.75rem;
+      color: #4f6f80;
+      background: #eff4f8;
+      padding: 6px 18px;
+      border-radius: 60px;
+    }
+
+    /* result card */
+    .result-card {
+      background: #f5fafe;
+      border-radius: 28px;
+      padding: 28px 22px;
+      margin: 12px 0 18px;
+      text-align: center;
+      border: 1px solid #dbe8f0;
+    }
+
+    .result-score {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #00BFF3;
+    }
+
+    .result-label {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 10px 0 6px;
+    }
+
+    .result-desc {
+      color: #1e4055;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: #ddf1fa;
+      padding: 4px 18px;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #04637a;
+      margin-top: 12px;
+    }
+
+    .footer-brand {
+      background: #f9fbfd;
+      padding: 12px 28px;
+      font-size: 0.65rem;
+      color: #5a7483;
+      border-top: 1px solid #e2eaf0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .scale-options {
+        gap: 6px;
+      }
+      .scale-option {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        min-width: 50px;
+      }
+      .header-white {
+        padding: 16px 16px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .questions-area {
+        padding: 12px 16px 16px;
+      }
+      .q-card {
+        padding: 16px;
+      }
+      .nav-row {
+        padding: 4px 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="survey-wrapper" id="app">
+
+    <!-- HEADER: white background, BrainHealth logo -->
+    <div class="header-white">
+      <div class="logo-area">
+        <!-- BrainHealth style logo (icon + logotype) -->
+        
+
+<a href="https://centerforbrainhealth.org/science/participate-in-a-study/brainhealth-project/">
+  <img src="BHApp Logo Outlines.png" width="175" alt="Description of image">
+</a>
+      
+      </div>
+      <div class="header-badge">Sleep Regularity · SEQ</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-section">
+      <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label"><span id="qCounter">0 of 10</span><span id="progressPct">0%</span></div>
+    </div>
+
+    <!-- Intro / note -->
+    <div class="intro-box">
+      <p><strong>Sleep Regularity Questionnaire (SEQ)</strong> — Rate each statement from <em>Not at all</em> to <em>Very much</em> based on your typical sleep patterns over the past month.</p>
+    </div>
+
+    <!-- Questions container -->
+    <div class="questions-area" id="questionsContainer"></div>
+
+    <!-- Navigation -->
+    <div class="nav-row" id="navRow">
+      <button class="btn btn-secondary" id="backBtn" style="display:none;">← Back</button>
+      <span class="counter" id="navCounter">0 of 10 answered</span>
+      <button class="btn btn-primary" id="nextBtn" disabled>Next →</button>
+    </div>
+
+    <!-- Result area (hidden until complete) -->
+    <div id="resultArea" style="display:none; padding:0 28px 28px;"></div>
+
+    <!-- Footer -->
+    <div class="footer-brand">
+      <span>© BrainHealth · Dzierzewski et al. (2021)</span>
+      <span>centerforbrainhealth.org</span>
+    </div>
+  </div>
+
+  <script>
+    // ----- SEQ questions (10 items, 5-point scale) -----
+    const questions = [
+      "I go to bed at about the same time every night",
+      "It takes me about the same amount of time to fall asleep each night",
+      "I wake up for about the same number of times each night",
+      "I spend about the same amount of time awake each night",
+      "I wake up at about the same time each morning",
+      "I get out of bed at about the same time each morning",
+      "I feel about equally refreshed upon waking up each morning",
+      "I am asleep for about the same amount of time every night",
+      "I take (or do not take) a similar number and duration of naps each day",
+      "My sleep on weekdays and weekends is about the same"
+    ];
+
+    // 5 labels: Not at all, A little bit, Somewhat, Moderately, Very much
+    const scaleLabels = ["Not at all", "A little bit", "Somewhat", "Moderately", "Very much"];
+    const scaleValues = [0, 1, 2, 3, 4]; // 0–4
+
+    let currentIndex = 0;          // which question is displayed
+    const answers = new Array(10).fill(null); // store numeric 0-4
+
+    const container = document.getElementById('questionsContainer');
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+    const navCounter = document.getElementById('navCounter');
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+    const qCounter = document.getElementById('qCounter');
+    const resultArea = document.getElementById('resultArea');
+
+    // ----- render current question -----
+    function renderQuestion() {
+      const total = questions.length;
+      const answeredCount = answers.filter(v => v !== null).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+      qCounter.textContent = `${answeredCount} of ${total}`;
+      navCounter.textContent = `${answeredCount} of ${total} answered`;
+
+      // update nav buttons
+      backBtn.style.display = currentIndex > 0 ? 'inline-block' : 'none';
+      const isCurrentAnswered = answers[currentIndex] !== null;
+      nextBtn.disabled = !isCurrentAnswered;
+      if (currentIndex === total - 1) {
+        nextBtn.textContent = isCurrentAnswered ? 'See results →' : 'Next →';
+      } else {
+        nextBtn.textContent = 'Next →';
+      }
+
+      // build question card
+      const qText = questions[currentIndex];
+      const selectedVal = answers[currentIndex];
+
+      let optionsHtml = scaleLabels.map((label, idx) => {
+        const val = scaleValues[idx];
+        const checked = (selectedVal === val) ? 'checked' : '';
+        const selectedClass = (selectedVal === val) ? 'selected' : '';
+        return `
+          <div class="scale-option ${selectedClass}" data-value="${val}">
+            <input type="radio" name="q${currentIndex}" value="${val}" id="q${currentIndex}_${idx}" ${checked}>
+            <label for="q${currentIndex}_${idx}" class="opt-label">${label}</label>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="q-card">
+          <div class="q-number">QUESTION ${currentIndex+1} of ${total}</div>
+          <div class="q-text">${qText}</div>
+          <div class="scale-options" id="scaleGroup_${currentIndex}">
+            ${optionsHtml}
+          </div>
+        </div>
+      `;
+
+      // attach click listeners to the option divs (to handle selection)
+      const optionDivs = container.querySelectorAll('.scale-option');
+      optionDivs.forEach(div => {
+        div.addEventListener('click', function(e) {
+          // find the radio inside
+          const radio = this.querySelector('input[type="radio"]');
+          if (radio) {
+            radio.checked = true;
+            const val = parseInt(radio.value);
+            answers[currentIndex] = val;
+            // re-render to update styles
+            renderQuestion();
+          }
+        });
+      });
+
+      // also sync if radio changes natively (just in case)
+      const radios = container.querySelectorAll('input[type="radio"]');
+      radios.forEach(r => {
+        r.addEventListener('change', function() {
+          if (this.checked) {
+            answers[currentIndex] = parseInt(this.value);
+            renderQuestion();
+          }
+        });
+      });
+    }
+
+    // ----- navigation -----
+    function goNext() {
+      if (answers[currentIndex] === null) return;
+      if (currentIndex === questions.length - 1) {
+        // show results
+        showResults();
+        return;
+      }
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        // scroll to top of questions area
+        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function goBack() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // ----- results -----
+    function showResults() {
+      // hide nav, show result area
+      document.getElementById('navRow').style.display = 'none';
+      container.innerHTML = '';
+
+      const totalScore = answers.reduce((acc, v) => acc + (v || 0), 0);
+      const maxPossible = 4 * 10; // 40
+      const percentage = Math.round((totalScore / maxPossible) * 100);
+
+      let interpretation = '';
+      let desc = '';
+      if (percentage >= 80) {
+        interpretation = 'High sleep regularity';
+        desc = 'Your sleep timing and duration are very consistent. This stability is associated with better cognitive function, mood, and overall health.';
+      } else if (percentage >= 60) {
+        interpretation = 'Moderate sleep regularity';
+        desc = 'You have some consistency in your sleep patterns. Try to keep bedtimes and wake times within an hour each day to improve regularity.';
+      } else if (percentage >= 40) {
+        interpretation = 'Low-moderate regularity';
+        desc = 'Your sleep schedule varies considerably. Inconsistent sleep can affect alertness, memory, and metabolic health. Consider a more regular routine.';
+      } else {
+        interpretation = 'Low sleep regularity';
+        desc = 'Your sleep pattern is quite variable. Aim for consistent bed and wake times, even on weekends, to support brain health and daytime performance.';
+      }
+
+      resultArea.style.display = 'block';
+      resultArea.innerHTML = `
+        <div class="result-card">
+          <div class="result-score">${totalScore} / 40</div>
+          <div class="result-label">${interpretation}</div>
+          <div class="result-desc">${desc}</div>
+          <div class="result-badge">SEQ score · ${percentage}% regularity</div>
+          <div style="margin-top:16px; font-size:0.75rem; color:#3e647a; background:#eaf3f8; padding:10px 12px; border-radius:20px;">
+            <strong>Reference:</strong> Higher scores indicate more consistent sleep timing, duration, and quality.
+          </div>
+          <div style="margin-top:18px;">
+            <button class="btn btn-primary" id="restartBtn" style="background:#04637a; color:#fff;">⟳ Retake questionnaire</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        // reset everything
+        for (let i = 0; i < answers.length; i++) answers[i] = null;
+        currentIndex = 0;
+        resultArea.style.display = 'none';
+        document.getElementById('navRow').style.display = 'flex';
+        renderQuestion();
+        progressFill.style.width = '0%';
+        progressPct.textContent = '0%';
+        qCounter.textContent = `0 of ${questions.length}`;
+        navCounter.textContent = `0 of ${questions.length} answered`;
+        nextBtn.textContent = 'Next →';
+        nextBtn.disabled = true;
+        backBtn.style.display = 'none';
+      });
+    }
+
+    // ----- event listeners -----
+    nextBtn.addEventListener('click', goNext);
+    backBtn.addEventListener('click', goBack);
+
+    // ----- initial render -----
+    renderQuestion();
+  </script>
+</body>
+</html>
